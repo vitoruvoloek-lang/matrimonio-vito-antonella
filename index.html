@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vito & Antonella — 24.04.2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root {
+  --clockwork: #B99B6B;
+  --cedar: #8FA88C;
+  --latte: #D3AFAE;
+  --deep-olive: #5E7259;
+  --cafe-noir: #5C6E58;
+  --mauve: #B98B8E;
+  --weathered: #B7A69C;
+  --linen: #FBF8F2;
+  --cream: #F2F3EC;
+  --dandelion: #C9A876;
+  --bg: #F2F3EC;
+  --text-dark: #3A4A38;
+  --text-body: #4F5D4B;
+  --divider: #C7CDBF;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'EB Garamond', 'Georgia', serif;
+  background: var(--bg);
+  color: var(--text-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ===== CURSORE FARFALLA ===== */
+/* Farfalla bianca con sottile contorno dorato (per restare visibile su sfondo chiaro) */
+*, *:hover {
+  cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMicgaGVpZ2h0PSczMicgdmlld0JveD0nMCAwIDMyIDMyJz4KICA8ZyBzdHJva2U9JyNCOTlCNkInIHN0cm9rZS13aWR0aD0nMScgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCc+CiAgICA8cGF0aCBkPSdNMTYgMTcgQzEwIDYgMiA3IDMgMTQgQzIgMjEgMTAgMjQgMTYgMTcgWicgZmlsbD0nI0ZGRkZGRicvPgogICAgPHBhdGggZD0nTTE2IDE3IEMyMiA2IDMwIDcgMjkgMTQgQzMwIDIxIDIyIDI0IDE2IDE3IFonIGZpbGw9JyNGRkZGRkYnLz4KICAgIDxwYXRoIGQ9J00xNiAxNSBDMTQuNSAxOCAxNC41IDI1IDE2IDI5IEMxNy41IDI1IDE3LjUgMTggMTYgMTUgWicgZmlsbD0nI0ZGRkZGRicvPgogICAgPGxpbmUgeDE9JzE2JyB5MT0nMTEnIHgyPScxNicgeTI9JzE2JyBzdHJva2Utd2lkdGg9JzEuMycvPgogICAgPGNpcmNsZSBjeD0nMTYnIGN5PScxMCcgcj0nMS4zJyBmaWxsPScjQjk5QjZCJy8+CiAgPC9nPgo8L3N2Zz4K") 16 16, auto !important;
+}
+
+/* ===== LANGUAGE TOGGLE ===== */
+.lang-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--clockwork);
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(242, 243, 236, 0.95);
+  backdrop-filter: blur(10px);
+}
+.lang-btn {
+  background: none;
+  border: none;
+  padding: 8px 16px;
+  font-family: 'EB Garamond', serif;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--clockwork);
+  letter-spacing: 1px;
+  transition: all 0.3s;
+}
+.lang-btn.active {
+  background: var(--clockwork);
+  color: var(--linen);
+}
+
+/* ===== MUSIC TOGGLE ===== */
+.music-toggle {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--clockwork);
+  background: rgba(242, 243, 236, 0.95);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.3s;
+}
+.music-toggle:hover { background: var(--clockwork); color: var(--linen); }
+.music-bars {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 16px;
+}
+.music-bars span {
+  display: block;
+  width: 3px;
+  background: var(--clockwork);
+  border-radius: 1px;
+  transition: height 0.3s;
+}
+.music-toggle:hover .music-bars span { background: var(--linen); }
+.music-bars.playing span { animation: barPulse 0.8s ease-in-out infinite alternate; }
+.music-bars span:nth-child(1) { height: 6px; animation-delay: 0s; }
+.music-bars span:nth-child(2) { height: 12px; animation-delay: 0.2s; }
+.music-bars span:nth-child(3) { height: 8px; animation-delay: 0.4s; }
+.music-bars span:nth-child(4) { height: 14px; animation-delay: 0.1s; }
+@keyframes barPulse {
+  0% { height: 4px; }
+  100% { height: 16px; }
+}
+
+/* ===== SPOTIFY PLAYER ===== */
+.spotify-player {
+  position: fixed;
+  top: 72px;
+  left: 20px;
+  z-index: 999;
+  display: none;
+  box-shadow: 0 12px 32px rgba(58, 74, 56, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.spotify-player.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== NAVIGATION ===== */
+.nav-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  display: flex;
+  gap: 4px;
+  padding: 8px 12px;
+  background: rgba(92, 110, 88, 0.92);
+  backdrop-filter: blur(12px);
+  border-radius: 32px;
+  border: 1px solid rgba(183, 166, 156, 0.3);
+}
+.nav-link {
+  color: var(--latte);
+  text-decoration: none;
+  font-family: 'EB Garamond', serif;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 24px;
+  transition: all 0.3s;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.nav-link:hover, .nav-link.active {
+  background: var(--clockwork);
+  color: var(--linen);
+}
+
+/* ===== SECTIONS ===== */
+section {
+  min-height: 100vh;
+  padding: 80px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #6B7B62 0%, #8B8570 45%, #A8867E 75%, #B98B8E 100%);
+  color: var(--cream);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(255,255,255,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 85%, rgba(201, 168, 118, 0.12) 0%, transparent 55%);
+}
+.hero-ornament {
+  position: absolute;
+  font-size: 200px;
+  opacity: 0.05;
+  font-family: 'Great Vibes', cursive;
+  pointer-events: none;
+}
+.hero-ornament.top-left { top: -40px; left: -40px; }
+.hero-ornament.bottom-right { bottom: -40px; right: -40px; }
+
+.flower-corner {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.petal-scatter {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+.hero-subtitle {
+  font-family: 'EB Garamond', serif;
+  font-size: 14px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #E8DCC4;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 1s 0.3s forwards;
+}
+.hero-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 12vw, 100px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #EFE0B8;
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeUp 1s 0.6s forwards;
+}
+.hero-ampersand {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(24px, 5vw, 40px);
+  font-style: italic;
+  color: #EFE0B8;
+  margin: -8px 0;
+}
+.hero-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 4vw, 32px);
+  letter-spacing: 8px;
+  color: #EFE0B8;
+  margin: 32px 0 12px;
+  opacity: 0;
+  animation: fadeUp 1s 0.9s forwards;
+}
+.hero-location {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--weathered);
+  letter-spacing: 1px;
+  text-transform: none;
+  opacity: 0;
+  animation: fadeUp 1s 1.1s forwards;
+}
+.hero-divider {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--dandelion), transparent);
+  margin: 40px auto 0;
+  opacity: 0;
+  animation: fadeUp 1s 1.3s forwards;
+}
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--weathered);
+  opacity: 0;
+  animation: fadeUp 1s 1.6s forwards;
+}
+.scroll-hint::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 24px;
+  background: var(--weathered);
+  margin: 8px auto 0;
+  animation: scrollPulse 2s infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ===== COUNTDOWN ===== */
+.countdown-section {
+  background: var(--cream);
+  min-height: auto;
+  padding: 60px 24px;
+}
+.countdown-wrapper {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 32px;
+}
+.countdown-item {
+  text-align: center;
+  min-width: 80px;
+}
+.countdown-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 8vw, 64px);
+  font-weight: 300;
+  color: var(--cafe-noir);
+  line-height: 1;
+}
+.countdown-label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--weathered);
+  margin-top: 4px;
+}
+
+/* ===== SECTION HEADERS ===== */
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.section-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: var(--weathered);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: 300;
+  color: var(--cafe-noir);
+  line-height: 1.2;
+}
+.section-title em {
+  font-family: 'Great Vibes', cursive;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.2em;
+  color: var(--clockwork);
+}
+.section-divider {
+  width: 26px;
+  height: 26px;
+  margin: 20px auto 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23D3AFAE'%3E%3Ccircle cx='20' cy='9' r='7'/%3E%3Ccircle cx='31' cy='20' r='7'/%3E%3Ccircle cx='20' cy='31' r='7'/%3E%3Ccircle cx='9' cy='20' r='7'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='6' fill='%238FA88C'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.section-desc {
+  max-width: 500px;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 17px;
+  color: var(--clockwork);
+  line-height: 1.8;
+}
+
+/* ===== DETAILS / CEREMONY & RECEPTION ===== */
+.details-section { background: var(--bg); }
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  max-width: 700px;
+  width: 100%;
+}
+.detail-card {
+  background: var(--cream);
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  padding: 40px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.detail-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--clockwork), var(--dandelion));
+}
+.detail-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+.detail-label {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--weathered);
+  margin-bottom: 12px;
+}
+.detail-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--cafe-noir);
+  margin-bottom: 8px;
+}
+.detail-info {
+  font-size: 15px;
+  color: var(--clockwork);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.detail-btn {
+  display: inline-block;
+  padding: 10px 24px;
+  border: 1px solid var(--clockwork);
+  border-radius: 24px;
+  color: var(--clockwork);
+  text-decoration: none;
+  font-family: 'EB Garamond', serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+.detail-btn:hover {
+  background: var(--clockwork);
+  color: var(--linen);
+}
+
+/* ===== DRESS CODE ===== */
+.dresscode-section {
+  background: var(--cafe-noir);
+  color: var(--cream);
+  min-height: auto;
+  padding: 80px 24px;
+}
+.dresscode-section .section-title { color: var(--linen); }
+.dresscode-section .section-number { color: var(--weathered); }
+.dresscode-section .section-desc { color: var(--latte); }
+.palette-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 32px;
+  max-width: 500px;
+}
+.palette-swatch {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.15);
+  position: relative;
+  transition: transform 0.3s;
+}
+.palette-swatch:hover { transform: scale(1.15); }
+.palette-swatch .tooltip {
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  color: var(--latte);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.palette-swatch:hover .tooltip { opacity: 1; }
+
+/* ===== RSVP ===== */
+.rsvp-section { background: var(--cream); }
+.rsvp-form {
+  max-width: 520px;
+  width: 100%;
+  margin-top: 16px;
+}
+.form-group {
+  margin-bottom: 24px;
+}
+.form-label {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--clockwork);
+  margin-bottom: 8px;
+}
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  background: var(--bg);
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  color: var(--text-body);
+  transition: border-color 0.3s;
+  outline: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--clockwork);
+}
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.radio-group {
+  display: flex;
+  gap: 16px;
+  margin-top: 4px;
+}
+.radio-option {
+  flex: 1;
+  position: relative;
+}
+.radio-option input { display: none; }
+.radio-option label {
+  display: block;
+  padding: 14px;
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 15px;
+}
+.radio-option input:checked + label {
+  border-color: var(--clockwork);
+  background: var(--clockwork);
+  color: var(--linen);
+}
+.submit-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  background: var(--cafe-noir);
+  color: var(--linen);
+  border: none;
+  border-radius: 12px;
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 8px;
+}
+.submit-btn:hover { background: var(--clockwork); }
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== GIFTS ===== */
+.gifts-section { background: var(--bg); }
+.gifts-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 32px;
+  background: var(--cream);
+  border-radius: 28px;
+  padding: 4px;
+  border: 1px solid var(--divider);
+}
+.gift-tab {
+  padding: 10px 24px;
+  border: none;
+  background: none;
+  border-radius: 24px;
+  font-family: 'EB Garamond', serif;
+  font-size: 15px;
+  cursor: pointer;
+  color: var(--clockwork);
+  transition: all 0.3s;
+  letter-spacing: 1px;
+}
+.gift-tab.active {
+  background: var(--clockwork);
+  color: var(--linen);
+}
+.gift-list {
+  max-width: 600px;
+  width: 100%;
+}
+.gift-item {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  background: var(--cream);
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  margin-bottom: 12px;
+  transition: all 0.3s;
+}
+.gift-item.claimed { opacity: 0.55; }
+.gift-item.claimed .gift-name { text-decoration: line-through; }
+.gift-emoji { font-size: 28px; margin-right: 16px; flex-shrink: 0; }
+.gift-info { flex: 1; }
+.gift-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cafe-noir);
+}
+.gift-price {
+  font-size: 14px;
+  color: var(--weathered);
+  margin-top: 2px;
+}
+.gift-claim-btn {
+  padding: 8px 20px;
+  border: 1px solid var(--clockwork);
+  border-radius: 20px;
+  background: none;
+  font-family: 'EB Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--clockwork);
+  cursor: pointer;
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+.gift-claim-btn:hover {
+  background: var(--clockwork);
+  color: var(--linen);
+}
+.gift-claim-btn.claimed-btn {
+  background: var(--cedar);
+  color: var(--linen);
+  border-color: var(--cedar);
+  cursor: default;
+}
+
+/* IBAN card */
+.iban-card {
+  max-width: 500px;
+  width: 100%;
+  background: linear-gradient(135deg, var(--cafe-noir), var(--clockwork));
+  border-radius: 20px;
+  padding: 40px 32px;
+  color: var(--linen);
+  position: relative;
+  overflow: hidden;
+}
+.iban-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(212, 168, 67, 0.1) 0%, transparent 60%);
+}
+.iban-label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--latte);
+  margin-bottom: 8px;
+}
+.iban-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  word-break: break-all;
+}
+.iban-copy {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid var(--latte);
+  border-radius: 20px;
+  background: none;
+  color: var(--latte);
+  font-family: 'EB Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.iban-copy:hover {
+  background: var(--latte);
+  color: var(--cafe-noir);
+}
+
+.gift-panel { display: none; }
+.gift-panel.active { display: block; }
+
+/* ===== PHOTO GALLERY ===== */
+.gallery-section {
+  background: var(--cream);
+}
+.upload-zone {
+  max-width: 500px;
+  width: 100%;
+  border: 2px dashed var(--divider);
+  border-radius: 20px;
+  padding: 48px 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 32px;
+}
+.upload-zone:hover {
+  border-color: var(--clockwork);
+  background: rgba(114, 88, 62, 0.04);
+}
+.upload-icon { font-size: 40px; margin-bottom: 12px; }
+.upload-text {
+  font-size: 16px;
+  color: var(--clockwork);
+}
+.upload-hint {
+  font-size: 13px;
+  color: var(--weathered);
+  margin-top: 4px;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  max-width: 600px;
+  width: 100%;
+}
+.photo-thumb {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid var(--divider);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--cafe-noir);
+  color: var(--latte);
+  text-align: center;
+  padding: 60px 24px;
+  min-height: auto;
+}
+.footer-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(32px, 8vw, 56px);
+  color: var(--linen);
+  margin-bottom: 12px;
+}
+.footer-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  letter-spacing: 4px;
+  color: var(--weathered);
+}
+.footer-heart {
+  margin: 24px 0;
+  font-size: 24px;
+  color: var(--dandelion);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--cafe-noir);
+  color: var(--linen);
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-family: 'EB Garamond', serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: all 0.4s;
+  z-index: 2000;
+  pointer-events: none;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .details-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .nav-bar { bottom: 12px; padding: 6px 8px; gap: 2px; }
+  .nav-link { font-size: 11px; padding: 6px 10px; }
+  section { padding: 60px 20px; }
+  .iban-value { font-size: 16px; }
+}
+
+/* Hidden class for language toggle */
+[data-lang] { display: none; }
+[data-lang="it"] { display: initial; }
+body.lang-es [data-lang="it"] { display: none; }
+body.lang-es [data-lang="es"] { display: initial; }
+
+/* Block display variants */
+.block[data-lang] { display: none; }
+.block[data-lang="it"] { display: block; }
+body.lang-es .block[data-lang="it"] { display: none; }
+body.lang-es .block[data-lang="es"] { display: block; }
+
+/* Flex display variants */
+.flex-item[data-lang] { display: none; }
+.flex-item[data-lang="it"] { display: flex; }
+body.lang-es .flex-item[data-lang="it"] { display: none; }
+body.lang-es .flex-item[data-lang="es"] { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE TOGGLE -->
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('it')">IT</button>
+  <button class="lang-btn" onclick="setLang('es')">ES</button>
+</div>
+
+<!-- MUSIC TOGGLE -->
+<button class="music-toggle" onclick="toggleMusic()" title="Tattooed Heart - Ariana Grande (Live from London, Tenth Anniversary Edition)">
+  <div class="music-bars" id="musicBars">
+    <span></span><span></span><span></span><span></span>
+  </div>
+</button>
+<div class="spotify-player" id="spotifyPlayer">
+  <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/5JVMTPWkg7U14ga4up1rSm?utm_source=generator&theme=0" width="300" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav-bar">
+  <a href="#home" class="nav-link active">Home</a>
+  <a href="#details" class="nav-link">
+    <span data-lang="it">Dettagli</span>
+    <span data-lang="es">Detalles</span>
+  </a>
+  <a href="#rsvp" class="nav-link">RSVP</a>
+  <a href="#gifts" class="nav-link">
+    <span data-lang="it">Regali</span>
+    <span data-lang="es">Regalos</span>
+  </a>
+  <a href="#gallery" class="nav-link">
+    <span data-lang="it">Foto</span>
+    <span data-lang="es">Fotos</span>
+  </a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <svg class="flower-corner" style="top:20px; left:20px; width:150px; opacity:0.55;" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12,140 C25,95 35,65 70,35" stroke="#DDE3D2" stroke-width="2" fill="none"/>
+    <path d="M12,140 C22,110 20,85 8,60" stroke="#DDE3D2" stroke-width="1.5" fill="none"/>
+    <ellipse cx="35" cy="80" rx="16" ry="7.5" fill="#8FA88C" opacity="0.75" transform="rotate(-35 35 80)"/>
+    <ellipse cx="52" cy="58" rx="14" ry="6.5" fill="#8FA88C" opacity="0.7" transform="rotate(-28 52 58)"/>
+    <ellipse cx="20" cy="105" rx="14" ry="6.5" fill="#8FA88C" opacity="0.7" transform="rotate(-45 20 105)"/>
+    <ellipse cx="65" cy="42" rx="11" ry="5" fill="#B7C4AE" opacity="0.65" transform="rotate(-20 65 42)"/>
+    <ellipse cx="14" cy="75" rx="10" ry="4.5" fill="#B7C4AE" opacity="0.6" transform="rotate(-55 14 75)"/>
+    <circle cx="70" cy="35" r="4" fill="#D3AFAE" opacity="0.7"/>
+    <circle cx="12" cy="55" r="3" fill="#D3AFAE" opacity="0.6"/>
+  </svg>
+  <svg class="flower-corner" style="bottom:20px; right:20px; width:150px; opacity:0.55; transform:rotate(180deg);" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12,140 C25,95 35,65 70,35" stroke="#DDE3D2" stroke-width="2" fill="none"/>
+    <path d="M12,140 C22,110 20,85 8,60" stroke="#DDE3D2" stroke-width="1.5" fill="none"/>
+    <ellipse cx="35" cy="80" rx="16" ry="7.5" fill="#B98B8E" opacity="0.75" transform="rotate(-35 35 80)"/>
+    <ellipse cx="52" cy="58" rx="14" ry="6.5" fill="#B98B8E" opacity="0.7" transform="rotate(-28 52 58)"/>
+    <ellipse cx="20" cy="105" rx="14" ry="6.5" fill="#B98B8E" opacity="0.7" transform="rotate(-45 20 105)"/>
+    <ellipse cx="65" cy="42" rx="11" ry="5" fill="#C9A876" opacity="0.6" transform="rotate(-20 65 42)"/>
+    <ellipse cx="14" cy="75" rx="10" ry="4.5" fill="#C9A876" opacity="0.55" transform="rotate(-55 14 75)"/>
+    <circle cx="70" cy="35" r="4" fill="#8FA88C" opacity="0.6"/>
+    <circle cx="12" cy="55" r="3" fill="#8FA88C" opacity="0.5"/>
+  </svg>
+  <svg class="flower-corner" style="top:30px; right:30px; width:70px; opacity:0.4;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M90,10 C75,30 60,40 40,45" stroke="#DDE3D2" stroke-width="1.5" fill="none"/>
+    <ellipse cx="60" cy="30" rx="10" ry="5" fill="#8FA88C" opacity="0.65" transform="rotate(25 60 30)"/>
+    <ellipse cx="45" cy="42" rx="9" ry="4" fill="#8FA88C" opacity="0.55" transform="rotate(15 45 42)"/>
+  </svg>
+  <svg class="flower-corner" style="bottom:30px; left:30px; width:70px; opacity:0.4;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10,90 C25,70 40,60 60,55" stroke="#DDE3D2" stroke-width="1.5" fill="none"/>
+    <ellipse cx="40" cy="70" rx="10" ry="5" fill="#B98B8E" opacity="0.6" transform="rotate(-25 40 70)"/>
+    <ellipse cx="55" cy="58" rx="9" ry="4" fill="#B98B8E" opacity="0.5" transform="rotate(-15 55 58)"/>
+  </svg>
+  <div class="hero-content">
+    <p class="hero-subtitle">
+      <span data-lang="it">Vi invitiamo al nostro matrimonio</span>
+      <span data-lang="es">Los invitamos a nuestra boda</span>
+    </p>
+    <h1 class="hero-names">
+      Vito
+      <span class="hero-ampersand">&</span>
+      Antonella
+    </h1>
+    <p class="hero-date">24 · 04 · 2027</p>
+    <p class="hero-location">
+      <span data-lang="it">Vi aspettiamo per festeggiare insieme — scorri per i dettagli</span>
+      <span data-lang="es">Los esperamos para celebrar juntos — desliza para los detalles</span>
+    </p>
+    <div class="hero-divider"></div>
+  </div>
+  <div class="scroll-hint"></div>
+</section>
+
+<!-- ===== COUNTDOWN ===== -->
+<section class="countdown-section" id="countdown">
+  <div class="section-header reveal">
+    <div class="section-number">— ∞ —</div>
+    <h2 class="section-title">
+      <span data-lang="it"><em>Mancano</em></span>
+      <span data-lang="es"><em>Faltan</em></span>
+    </h2>
+  </div>
+  <div class="countdown-wrapper reveal">
+    <div class="countdown-item">
+      <div class="countdown-number" id="cd-days">000</div>
+      <div class="countdown-label">
+        <span data-lang="it">Giorni</span>
+        <span data-lang="es">Días</span>
+      </div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" id="cd-hours">00</div>
+      <div class="countdown-label">
+        <span data-lang="it">Ore</span>
+        <span data-lang="es">Horas</span>
+      </div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" id="cd-mins">00</div>
+      <div class="countdown-label">
+        <span data-lang="it">Minuti</span>
+        <span data-lang="es">Minutos</span>
+      </div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" id="cd-secs">00</div>
+      <div class="countdown-label">
+        <span data-lang="it">Secondi</span>
+        <span data-lang="es">Segundos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DETAILS ===== -->
+<section class="details-section" id="details">
+  <svg class="flower-corner" style="top:20px; right:24px; width:90px; opacity:0.35;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M110,10 C100,50 90,70 65,90" stroke="#C7CDBF" stroke-width="2" fill="none"/>
+    <ellipse cx="90" cy="60" rx="13" ry="6" fill="#8FA88C" opacity="0.7" transform="rotate(35 90 60)"/>
+    <ellipse cx="75" cy="78" rx="11" ry="5" fill="#8FA88C" opacity="0.6" transform="rotate(30 75 78)"/>
+    <ellipse cx="102" cy="35" rx="11" ry="5" fill="#8FA88C" opacity="0.6" transform="rotate(45 102 35)"/>
+  </svg>
+  <div class="section-header reveal">
+    <div class="section-number">
+      <span data-lang="it">— CAPITOLO I —</span>
+      <span data-lang="es">— CAPÍTULO I —</span>
+    </div>
+    <h2 class="section-title">
+      <span data-lang="it">La <em>Celebrazione</em></span>
+      <span data-lang="es">La <em>Celebración</em></span>
+    </h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="details-grid reveal">
+    <div class="detail-card">
+      <div class="detail-icon">⛪</div>
+      <div class="detail-label">
+        <span data-lang="it">Cerimonia</span>
+        <span data-lang="es">Ceremonia</span>
+      </div>
+      <div class="detail-name">
+        <span data-lang="it">Chiesa San Paolo</span>
+        <span data-lang="es">Iglesia San Paolo</span>
+      </div>
+      <div class="detail-info">
+        <span data-lang="it">Corso VI Aprile, 177 — 91011 Alcamo (TP)<br>Ore 15:30</span>
+        <span data-lang="es">Corso VI Aprile, 177 — 91011 Alcamo (TP)<br>Hora 15:30</span>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Chiesa+San+Paolo+Corso+VI+Aprile+177+91011+Alcamo+TP" class="detail-btn" target="_blank">
+        <span data-lang="it">Come arrivare →</span>
+        <span data-lang="es">Cómo llegar →</span>
+      </a>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">🏛</div>
+      <div class="detail-label">
+        <span data-lang="it">Ricevimento</span>
+        <span data-lang="es">Recepción</span>
+      </div>
+      <div class="detail-name">
+        <span data-lang="it">Agorà di Segesta</span>
+        <span data-lang="es">Agorà di Segesta</span>
+      </div>
+      <div class="detail-info">
+        <span data-lang="it">Contrada Barbaro — 91013 Calatafimi-Segesta (TP)<br>Ore 19:30</span>
+        <span data-lang="es">Contrada Barbaro — 91013 Calatafimi-Segesta (TP)<br>Hora 19:30</span>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Agor%C3%A0+di+Segesta+Sala+Ricevimenti+Contrada+Barbaro+91013+Calatafimi-Segesta+TP" class="detail-btn" target="_blank">
+        <span data-lang="it">Come arrivare →</span>
+        <span data-lang="es">Cómo llegar →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DRESS CODE ===== -->
+<section class="dresscode-section" id="dresscode">
+  <div class="section-header reveal">
+    <div class="section-number">
+      <span data-lang="it">— CAPITOLO II —</span>
+      <span data-lang="es">— CAPÍTULO II —</span>
+    </div>
+    <h2 class="section-title">Dress Code</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">
+      <span data-lang="it">L'abbigliamento è elegante. Questi colori sono un semplice spunto per chi desidera ispirazione — ognuno è libero di scegliere le tonalità in cui si sente più a proprio agio. L'unica accortezza richiesta è di evitare il bianco, riservato alla sposa.</span>
+      <span data-lang="es">La vestimenta es elegante. Estos colores son solo una sugerencia para quienes busquen inspiración — cada quien es libre de elegir los tonos con los que se sienta más cómodo. La única consideración es evitar el blanco, reservado para la novia.</span>
+    </p>
+  </div>
+  <div class="palette-grid reveal">
+    <div class="palette-swatch" style="background:#4682B4"><span class="tooltip">Steel Blue</span></div>
+    <div class="palette-swatch" style="background:#9A7BAF"><span class="tooltip">Wisteria</span></div>
+    <div class="palette-swatch" style="background:#755151"><span class="tooltip">Mauve</span></div>
+    <div class="palette-swatch" style="background:#7C7960"><span class="tooltip">Cedar</span></div>
+    <div class="palette-swatch" style="background:#D4A843"><span class="tooltip">Dandelion</span></div>
+  </div>
+</section>
+
+<!-- ===== RSVP ===== -->
+<section class="rsvp-section" id="rsvp">
+  <svg class="flower-corner" style="top:20px; left:24px; width:90px; opacity:0.35;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10,10 C20,50 30,70 55,90" stroke="#C7CDBF" stroke-width="2" fill="none"/>
+    <ellipse cx="30" cy="60" rx="13" ry="6" fill="#D3AFAE" opacity="0.7" transform="rotate(-35 30 60)"/>
+    <ellipse cx="45" cy="78" rx="11" ry="5" fill="#D3AFAE" opacity="0.6" transform="rotate(-30 45 78)"/>
+    <ellipse cx="18" cy="35" rx="11" ry="5" fill="#D3AFAE" opacity="0.6" transform="rotate(-45 18 35)"/>
+  </svg>
+  <div class="section-header reveal">
+    <div class="section-number">
+      <span data-lang="it">— CAPITOLO III —</span>
+      <span data-lang="es">— CAPÍTULO III —</span>
+    </div>
+    <h2 class="section-title">
+      <span data-lang="it"><em>Conferma</em> la presenza</span>
+      <span data-lang="es"><em>Confirma</em> tu asistencia</span>
+    </h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">
+      <span data-lang="it">Vi preghiamo di confermare entro il 24/02/2027</span>
+      <span data-lang="es">Les rogamos confirmar antes del 24/02/2027</span>
+    </p>
+  </div>
+
+  <form class="rsvp-form reveal" id="rsvpForm" onsubmit="submitRSVP(event)">
+    <!-- Name -->
+    <div class="form-group">
+      <label class="form-label">
+        <span data-lang="it">Nome e Cognome</span>
+        <span data-lang="es">Nombre y Apellido</span>
+      </label>
+      <input type="text" class="form-input" name="name" required>
+    </div>
+
+    <!-- Attendance -->
+    <div class="form-group">
+      <label class="form-label">
+        <span data-lang="it">Parteciperai?</span>
+        <span data-lang="es">¿Asistirás?</span>
+      </label>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input type="radio" name="attendance" id="att-yes" value="yes" required>
+          <label for="att-yes">
+            <span data-lang="it">Con gioia, sì!</span>
+            <span data-lang="es">¡Con gusto, sí!</span>
+          </label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" name="attendance" id="att-no" value="no">
+          <label for="att-no">
+            <span data-lang="it">Purtroppo no</span>
+            <span data-lang="es">Lamentablemente no</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Guests + Origin -->
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">
+          <span data-lang="it">Numero di persone</span>
+          <span data-lang="es">Número de personas</span>
+        </label>
+        <select class="form-select" name="guests">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">
+          <span data-lang="it">Luogo di provenienza</span>
+          <span data-lang="es">Lugar de origen</span>
+        </label>
+        <input type="text" class="form-input" name="origin" placeholder="">
+      </div>
+    </div>
+
+    <!-- Allergies -->
+    <div class="form-group">
+      <label class="form-label">
+        <span data-lang="it">Allergie / Intolleranze / Esigenze alimentari</span>
+        <span data-lang="es">Alergias / Intolerancias / Necesidades alimentarias</span>
+      </label>
+      <textarea class="form-textarea" name="allergies" rows="3"></textarea>
+    </div>
+
+    <!-- Song suggestion -->
+    <div class="form-group">
+      <label class="form-label">
+        <span data-lang="it">Suggerisci una canzone per la festa 🎵</span>
+        <span data-lang="es">Sugiere una canción para la fiesta 🎵</span>
+      </label>
+      <input type="text" class="form-input" name="song">
+    </div>
+
+    <button type="submit" class="submit-btn" id="rsvpBtn">
+      <span data-lang="it">Conferma</span>
+      <span data-lang="es">Confirmar</span>
+    </button>
+  </form>
+</section>
+
+<!-- ===== GIFTS ===== -->
+<section class="gifts-section" id="gifts">
+  <svg class="flower-corner" style="top:20px; right:24px; width:90px; opacity:0.35;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M110,10 C100,50 90,70 65,90" stroke="#C7CDBF" stroke-width="2" fill="none"/>
+    <ellipse cx="90" cy="60" rx="13" ry="6" fill="#C9A876" opacity="0.65" transform="rotate(35 90 60)"/>
+    <ellipse cx="75" cy="78" rx="11" ry="5" fill="#C9A876" opacity="0.55" transform="rotate(30 75 78)"/>
+    <ellipse cx="102" cy="35" rx="11" ry="5" fill="#C9A876" opacity="0.55" transform="rotate(45 102 35)"/>
+  </svg>
+  <div class="section-header reveal">
+    <div class="section-number">
+      <span data-lang="it">— CAPITOLO IV —</span>
+      <span data-lang="es">— CAPÍTULO IV —</span>
+    </div>
+    <h2 class="section-title">
+      <span data-lang="it">Lista <em>Regali</em></span>
+      <span data-lang="es">Lista de <em>Regalos</em></span>
+    </h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">
+      <span data-lang="it">La vostra presenza è il regalo più grande. Ma se desiderate farci un dono, ecco qualche idea.</span>
+      <span data-lang="es">Su presencia es el mejor regalo. Pero si desean hacernos un obsequio, aquí van algunas ideas.</span>
+    </p>
+  </div>
+
+  <!-- Money Panel -->
+  <div class="gift-panel active" id="panel-money">
+    <div class="iban-card reveal">
+      <div class="iban-label">
+        <span data-lang="it">Intestatario</span>
+        <span data-lang="es">Titular</span>
+      </div>
+      <div class="iban-value" style="margin-bottom:24px;">Vito Ruvolo</div>
+      <div class="iban-label">IBAN</div>
+      <div class="iban-value" id="ibanValue">IT75 V036 7401 6000 0027 8425 311</div>
+      <button class="iban-copy" onclick="copyIBAN()">
+        <span data-lang="it">Copia IBAN</span>
+        <span data-lang="es">Copiar IBAN</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHOTO GALLERY ===== -->
+<section class="gallery-section" id="gallery">
+  <svg class="flower-corner" style="top:20px; left:24px; width:90px; opacity:0.35;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10,10 C20,50 30,70 55,90" stroke="#C7CDBF" stroke-width="2" fill="none"/>
+    <ellipse cx="30" cy="60" rx="13" ry="6" fill="#8FA88C" opacity="0.65" transform="rotate(-35 30 60)"/>
+    <ellipse cx="45" cy="78" rx="11" ry="5" fill="#8FA88C" opacity="0.55" transform="rotate(-30 45 78)"/>
+    <ellipse cx="18" cy="35" rx="11" ry="5" fill="#8FA88C" opacity="0.55" transform="rotate(-45 18 35)"/>
+  </svg>
+  <div class="section-header reveal">
+    <div class="section-number">
+      <span data-lang="it">— CAPITOLO V —</span>
+      <span data-lang="es">— CAPÍTULO V —</span>
+    </div>
+    <h2 class="section-title">
+      <span data-lang="it">Galleria <em>Foto</em></span>
+      <span data-lang="es">Galería de <em>Fotos</em></span>
+    </h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">
+      <span data-lang="it">Condividete i vostri scatti del nostro giorno speciale!</span>
+      <span data-lang="es">¡Compartan sus fotos de nuestro día especial!</span>
+    </p>
+  </div>
+
+  <div class="upload-zone reveal" id="uploadZone" onclick="document.getElementById('photoInput').click()">
+    <div class="upload-icon">📷</div>
+    <div class="upload-text">
+      <span data-lang="it">Clicca o trascina le foto qui</span>
+      <span data-lang="es">Haz clic o arrastra las fotos aquí</span>
+    </div>
+    <div class="upload-hint">JPG, PNG · Max 10MB</div>
+    <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handlePhotos(event)">
+  </div>
+
+  <div class="photo-grid reveal" id="photoGrid"></div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<section class="footer">
+  <div class="footer-names">Vito & Antonella</div>
+  <div class="footer-date">24 · 04 · 2027</div>
+  <div class="footer-heart">
+    <svg width="26" height="26" viewBox="0 0 40 40" style="vertical-align:middle;">
+      <g fill="#D3AFAE"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="20" r="7"/><circle cx="20" cy="31" r="7"/><circle cx="9" cy="20" r="7"/></g>
+      <circle cx="20" cy="20" r="6" fill="#8FA88C"/>
+    </svg>
+  </div>
+  <div style="font-size:14px; color: var(--weathered); letter-spacing: 2px;">
+    <span data-lang="it">Vi aspettiamo con tutto il cuore</span>
+    <span data-lang="es">Los esperamos con todo el corazón</span>
+  </div>
+</section>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== CONFIG (edit these!) =====
+const WEDDING_DATE = new Date('2027-04-24T16:00:00');
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxEQshVBNkDJOorrv2eId4cmck2o7gGuIPViSLbrKs2Lz9aEOCIvVbDCFEsPxrXQ3qpRQ/exec';
+// INCOLLA QUI L'URL DEL TUO SECONDO APPS SCRIPT (per le foto su Google Drive)
+const PHOTO_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwxCYsfTF13ZAmZkYicuFfB9cEprulRwCbMFLr-cM2vjnvF1YzjdqVjQJJjzUFTTTdT/exec';
+
+let currentLang = 'it';
+
+// ===== LANGUAGE =====
+function setLang(lang) {
+  currentLang = lang;
+  document.body.className = lang === 'es' ? 'lang-es' : '';
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+}
+
+// ===== COUNTDOWN =====
+function updateCountdown() {
+  const now = new Date();
+  const diff = WEDDING_DATE - now;
+  if (diff <= 0) return;
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+  const secs = Math.floor((diff % (1000*60)) / 1000);
+  document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+  document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ===== SCROLL REVEAL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== NAV ACTIVE STATE =====
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 200) current = s.id;
+  });
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+});
+
+// ===== MUSIC =====
+// Brano: "Tattooed Heart - Live from London" - Ariana Grande (Yours Truly, Tenth Anniversary Edition)
+// Riproduzione tramite player ufficiale Spotify (embed), nessun file audio ospitato direttamente.
+let musicPlaying = false;
+function toggleMusic() {
+  const bars = document.getElementById('musicBars');
+  const player = document.getElementById('spotifyPlayer');
+  musicPlaying = !musicPlaying;
+  bars.classList.toggle('playing', musicPlaying);
+  player.classList.toggle('show', musicPlaying);
+  showToast(musicPlaying 
+    ? (currentLang === 'it' ? '🎵 Tattooed Heart - Ariana Grande' : '🎵 Tattooed Heart - Ariana Grande')
+    : (currentLang === 'it' ? '🔇 Player chiuso' : '🔇 Reproductor cerrado')
+  );
+}
+
+// ===== RSVP SUBMIT =====
+async function submitRSVP(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById('rsvpBtn');
+  const data = Object.fromEntries(new FormData(form));
+  
+  btn.disabled = true;
+  btn.innerHTML = currentLang === 'it' ? 'Invio in corso...' : 'Enviando...';
+
+  // Save to persistent storage
+  try {
+    const key = 'rsvp:' + Date.now();
+    await window.storage?.set(key, JSON.stringify(data));
+  } catch(err) { console.log('Local storage save:', err); }
+
+  // Send to Google Sheets if configured
+  if (GOOGLE_SCRIPT_URL) {
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    } catch(err) { console.log('Sheet save:', err); }
+  }
+
+  showToast(currentLang === 'it' 
+    ? '✓ Grazie! La tua conferma è stata registrata.' 
+    : '✓ ¡Gracias! Tu confirmación ha sido registrada.'
+  );
+  form.reset();
+  btn.disabled = false;
+  btn.innerHTML = `<span data-lang="it">${currentLang === 'it' ? 'Conferma' : ''}</span><span data-lang="es">${currentLang === 'es' ? 'Confirmar' : ''}</span>`;
+  btn.textContent = currentLang === 'it' ? 'Conferma' : 'Confirmar';
+}
+
+// ===== IBAN COPY =====
+function copyIBAN() {
+  const iban = document.getElementById('ibanValue').textContent.replace(/\s/g, '');
+  navigator.clipboard?.writeText(iban).then(() => {
+    showToast(currentLang === 'it' ? '✓ IBAN copiato!' : '✓ ¡IBAN copiado!');
+  }).catch(() => {
+    showToast('IBAN: ' + iban);
+  });
+}
+
+// ===== PHOTO UPLOAD =====
+const uploadedPhotos = [];
+
+function handlePhotos(e) {
+  const files = Array.from(e.target.files);
+  files.forEach(file => {
+    if (file.size > 10 * 1024 * 1024) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      uploadedPhotos.push(ev.target.result);
+      renderPhotos();
+
+      // Invia la foto a Google Drive tramite Apps Script
+      if (PHOTO_SCRIPT_URL && PHOTO_SCRIPT_URL.indexOf('INCOLLA_QUI') === -1) {
+        fetch(PHOTO_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            filename: file.name,
+            mimeType: file.type,
+            data: ev.target.result.split(',')[1] // solo il base64, senza prefisso
+          })
+        }).catch(err => console.log('Errore upload Drive:', err));
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+  showToast(currentLang === 'it' 
+    ? `📷 ${files.length} foto caricata/e!` 
+    : `📷 ¡${files.length} foto(s) subida(s)!`
+  );
+}
+
+function renderPhotos() {
+  const grid = document.getElementById('photoGrid');
+  grid.innerHTML = uploadedPhotos.map(src => 
+    `<img class="photo-thumb" src="${src}" alt="Wedding photo">`
+  ).join('');
+}
+
+// Load photos from storage
+async function loadPhotos() {
+  try {
+    const saved = await window.storage?.get('photos');
+    if (saved?.value) {
+      const photos = JSON.parse(saved.value);
+      photos.forEach(p => uploadedPhotos.push(p));
+      renderPhotos();
+    }
+  } catch(err) { console.log('Photo load:', err); }
+}
+
+// Drag and drop
+const zone = document.getElementById('uploadZone');
+zone.addEventListener('dragover', e => { e.preventDefault(); zone.style.borderColor = 'var(--clockwork)'; });
+zone.addEventListener('dragleave', () => { zone.style.borderColor = 'var(--divider)'; });
+zone.addEventListener('drop', e => {
+  e.preventDefault();
+  zone.style.borderColor = 'var(--divider)';
+  const dt = e.dataTransfer;
+  document.getElementById('photoInput').files = dt.files;
+  handlePhotos({ target: { files: Array.from(dt.files) } });
+});
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===== INIT =====
+loadPhotos();
+</script>
+</body>
+</html>
